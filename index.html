@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio: QA, data and small websites</title>
+<meta name="description" content="Four practice projects: a QA test pack, a cleaned Excel dataset, a one-page website and a mobile app design.">
+<style>
+:root{--ink:#111a33;--blue:#1d3fd1;--pale:#e9edfb;--dim:#4a5470}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,56px);max-width:15em}h2{font-size:clamp(27px,3.2vw,38px)}h3{font-size:19px}
+p{margin:12px 0 0;max-width:62ch}a{color:var(--blue)}a:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+header{background:var(--blue);color:#fff;padding:22px 0 56px}header a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:44px}nav a{min-height:44px;display:inline-flex;align-items:center}
+header p{font-size:19px}
+section{padding:64px 0}section+section{border-top:1px solid #d5daea}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+img{display:block;width:100%;height:auto;border:1px solid #d5daea}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.links a{min-height:46px;display:inline-flex;align-items:center;padding:8px 18px;border:1.5px solid var(--blue);border-radius:6px;text-decoration:none;font-weight:600}.links a:first-child{background:var(--blue);color:#fff}
+.bugs{list-style:none;margin:0;padding:0;background:var(--pale)}.bugs li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:4px 16px;padding:16px 20px}.bugs li+li{border-top:1px solid #fff}.bugs span{font-weight:700}.bugs p{margin:2px 0 0;color:var(--dim);font-size:16px}.High{color:#a3151f}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}.phones p{font-size:16px}
+footer{background:var(--ink);color:#fff;padding:36px 0}footer p{margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.phones figure{flex:0 0 78%;scroll-snap-align:start}section{padding:48px 0}}
+figure{margin:0}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav aria-label="Projects"><a href="#qa">QA testing</a><a href="#data">Data cleaning</a><a href="#web">Website</a><a href="#design">App design</a></nav>
+<h1>Website testing, tidy data and small, clear websites</h1>
+<p>I work as a QA in Vietnam and take small freelance jobs. These four practice projects show what you would receive.</p></div></header>
+<main>
+<section id="qa"><div class="w two"><div><h2>Test pack: a booking page with five bugs</h2>
+<p>A test plan and 24 test cases for a one-page shop website. In the first test, 19 passed and 5 failed. After the fixes, all 24 pass.</p>
+<p>The most serious bug let customers book a visit after the shop had closed.</p>
+<div class="links"><a href="qa/qa-sample-pack.xlsx">Download the test pack (Excel)</a><a href="qa/tested-version/index.html">Open the version with bugs</a><a href="web/index.html">Open the fixed version</a></div></div>
+<ul class="bugs"><li><span class="High">High</span><div><h3>Customer can book a drop-off for today after the shop has closed</h3><p>The page now checks closing time (5:30 pm, or 2 pm on Saturday).</p></div></li><li><span class="Medium">Medium</span><div><h3>Drop-off day can be ten years ahead</h3><p>Days are limited to the next 60 days.</p></div></li><li><span class="Low">Low</span><div><h3>Hint asks for an item when the quantity is the problem</h3><p>The hint now asks for a quantity from 1 to 20.</p></div></li><li><span class="Medium">Medium</span><div><h3>Same booking can be sent twice</h3><p>The form is cleared after it is accepted.</p></div></li><li><span class="Medium">Medium</span><div><h3>Two of three menu links are missing on phones</h3><p>All links now fit on a second line under the shop name.</p></div></li></ul></div></section>
+<section id="data"><div class="w two"><div><h2>3,000 messy survey answers, ready to use</h2>
+<p>People had typed their country in 76 different ways. The clean sheet has 28. Real dates and numbers replace text, three repeated answers are gone, and 108 unclear rows are marked instead of guessed.</p>
+<p>The workbook has the original answers, the clean table, a log of every change and a summary with charts. Personal comments are removed.</p>
+<div class="links"><a href="data/data-cleaning-sample.xlsx">Download the workbook (Excel)</a><a href="data/clean.py">See the Python script</a></div>
+<p>Source: the first 3,000 rows of the 2021 Ask a Manager salary survey, <a href="https://github.com/rfordatascience/tidytuesday/tree/master/data/2021/2021-05-18">shared by TidyTuesday</a>.</p></div>
+<a href="data/preview.png"><img src="data/preview.png" width="1600" height="1000" loading="lazy" alt="Survey rows before and after cleaning, with a bar chart of median US pay by industry"></a></div></section>
+<section id="web"><div class="w two"><div><h2>One-page website for a sharpening shop</h2>
+<p>Prices are drawn as blades on a ruler, so customers can match their own knife. The booking form shows an estimate and explains each mistake in plain words.</p>
+<p>It works from small phones to wide screens, with a keyboard, and loads as one small file. The shop is invented and the form sends nothing.</p>
+<div class="links"><a href="web/index.html">Open the website</a></div></div>
+<a href="web/index.html"><img src="web/preview.png" width="1600" height="1000" loading="lazy" alt="Slate and Burr home page with a large drawing of a chef knife"></a></div></section>
+<section id="design"><div class="w"><h2>App design: swap a shift without confusion</h2>
+<p>A concept for café staff. The hard part of swapping a shift is knowing who is responsible until the swap is approved, so every screen says it.</p>
+<div class="phones">
+<figure><img src="design/screen-1.png" width="780" height="1688" loading="lazy" alt="My week screen with the next shift, this week's shifts and a request from Jo"><figcaption><h3>My week</h3><p>The next shift comes first. A request shows how many hours it adds before you answer.</p></figcaption></figure>
+<figure><img src="design/screen-2.png" width="780" height="1688" loading="lazy" alt="Choose who to ask, with reasons why some people can't be asked"><figcaption><h3>Ask for a swap</h3><p>People who can’t take the shift stay in the list with the reason, so nobody wonders where they went.</p></figcaption></figure>
+<figure><img src="design/screen-3.png" width="780" height="1688" loading="lazy" alt="Swap status: Ana said yes, waiting for the manager"><figcaption><h3>Follow the swap</h3><p>“This is still your shift” prevents the most costly mistake: nobody turning up.</p></figcaption></figure></div></div></section>
+</main>
+<footer><div class="w"><p>These are practice projects, not client work. They were made with the help of AI tools.</p></div></footer>
+</body>
+</html>
