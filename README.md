@@ -1,30 +1,12 @@
-# Portfolio: QA, data and small websites
+# Portfolio: small-shop websites and Excel dashboards
 
-Four practice projects, made with the help of AI tools. They are not client work.
+**[Open the portfolio](https://dinh190900-dotcom.github.io/portfolio/)**
 
-| Project | Start here | What it shows |
+Two practice projects, made with the help of AI tools. They are not client work, and the shops are invented.
+
+| Project | Try it | What it shows |
 |---|---|---|
-| QA test pack | [qa/qa-sample-pack.xlsx](qa/qa-sample-pack.xlsx) | Test plan, 24 test cases, 5 bug reports with screenshots, retest results |
-| Data cleaning | [data/data-cleaning-sample.xlsx](data/data-cleaning-sample.xlsx) | 3,000 survey rows before and after, change log, summary with charts |
-| One-page website | [web/index.html](web/index.html) | A phone-friendly page with a checked booking form |
-| App design | [design](design) | Three screens for swapping work shifts |
+| Catnap Coffee | [Website](https://dinh190900-dotcom.github.io/catnap-coffee/) · [App](https://dinh190900-dotcom.github.io/catnap-coffee/app.html) · [Admin](https://dinh190900-dotcom.github.io/catnap-coffee/admin.html) · [Code](https://github.com/dinh190900-dotcom/catnap-coffee) | A website, a phone app and an admin page, with a test report of 373 cases |
+| Shop dashboard | [Dashboard](https://dinh190900-dotcom.github.io/small-shop-dashboard/) · [Before and after](https://dinh190900-dotcom.github.io/small-shop-dashboard/cleaning.html) · [Code](https://github.com/dinh190900-dotcom/small-shop-dashboard) | Messy Excel files cleaned, then turned into clear next steps |
 
-![Survey rows before and after cleaning](data/preview.png)
-
-## Run the checks
-
-The QA checks need Node.js and Playwright.
-
-```
-npm install playwright
-npx playwright install chromium
-cd qa
-node run-tests.js tested-version/index.html results-before.json
-node run-tests.js ../web/index.html results-after.json
-```
-
-The first command finds the five bugs. The second passes all 24 checks.
-
-## Data source
-
-First 3,000 rows of the 2021 Ask a Manager salary survey, [shared by TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/master/data/2021/2021-05-18). Personal comments are removed. To rebuild the workbook, install pandas, openpyxl and matplotlib, then run `python -I data/clean.py`.
+The page is one HTML file, `index.html`, with pictures and fonts in `assets/`. The fonts are Bellefair and Be Vietnam Pro, under the SIL Open Font License in `assets/fonts/`.
